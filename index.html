@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Счётчик утечек прибыли · сколько денег теряет ваш бизнес</title>
+<meta name="description" content="За 2 минуты посчитайте, сколько прибыли бизнес теряет каждый месяц на невернувшихся клиентах, низком чеке, потерянных заявках и молчащем сарафане. И что сделать на этой неделе.">
+<meta property="og:title" content="Сколько прибыли теряет ваш бизнес каждый месяц?">
+<meta property="og:description" content="Счётчик утечек прибыли: 2 минуты, 8 вопросов, конкретная сумма и план на неделю.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<style>
+:root{
+  --bg:#14110f; --card:#1d1916; --card2:#241f1b; --line:#3a322b;
+  --text:#f3ece4; --muted:#a8998a; --accent:#f07a2a; --accent2:#ffb07a;
+  --ok:#7fc98f; --bad:#ff6b5b; --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 80px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.logo{font-weight:800;font-size:13px;line-height:1.1;letter-spacing:.04em}
+.logo small{display:block;font-weight:600;color:var(--muted)}
+.pill{font-size:12px;color:var(--accent2);border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+h1{font-size:34px;line-height:1.12;margin:0 0 14px}
+h1 em{color:var(--accent);font-style:normal}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+p.lead{color:var(--muted);margin:0 0 22px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--accent);color:#1b0f06;
+  font-weight:700;font-size:17px;padding:15px 18px;width:100%;cursor:pointer;transition:transform .08s,filter .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.small{width:auto;font-size:15px;padding:11px 14px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.muted{color:var(--muted)}
+.tiny{font-size:13px}
+/* progress */
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 20px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.step{display:none;animation:fade .25s ease}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.q{font-size:21px;margin:0 0 6px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+/* niche chips */
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:left;
+  color:var(--text);font-size:15px;cursor:pointer}
+.chip b{display:block;font-size:22px;margin-bottom:4px}
+.chip.on{border-color:var(--accent);background:#2a1d14}
+/* number input */
+.num{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 16px;margin-bottom:10px}
+.num input{flex:1;background:none;border:0;color:var(--text);font-size:26px;font-weight:700;padding:10px 0;width:100%;outline:none}
+.num span{color:var(--muted);padding-right:10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:7px 12px;font-size:14px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 4px}
+.rangeval{font-size:30px;font-weight:800}
+/* yes/no */
+.yn{display:grid;gap:10px;margin-bottom:18px}
+.yn label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.yn input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:1px}
+.yn label.on{border-color:var(--accent)}
+/* result */
+.big{font-size:46px;font-weight:800;line-height:1;color:var(--accent);margin:8px 0}
+.year{color:var(--accent2);font-weight:700}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.leak{cursor:pointer}
+.leak .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.leak .sum{font-weight:800;font-size:20px;white-space:nowrap}
+.leak .why{font-size:14px;color:var(--muted)}
+.leak .more{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.leak.open .more{display:block}
+.leak ol{margin:6px 0 10px;padding-left:20px}
+.leak li{margin-bottom:6px}
+.tool{display:inline-block;font-size:13px;color:var(--accent2);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-top:4px}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--card2);font-size:13px;font-weight:700;margin-right:8px;flex:none}
+.leak.first{border-color:var(--accent)}
+.badge{font-size:12px;background:var(--accent);color:#1b0f06;border-radius:99px;padding:2px 8px;font-weight:700;margin-left:6px;vertical-align:middle}
+.week{background:#211810;border-color:#5a3a20}
+.week li{margin-bottom:8px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{accent-color:var(--accent);width:20px;height:20px;margin-top:2px;flex:none}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--muted);font-size:14px}
+.edit{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin-top:12px;font-size:14px}
+.edit input{width:92px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;font-size:15px;text-align:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);
+  padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.compare{display:none}
+.compare.on{display:block}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.vs div{background:var(--card2);border-radius:12px;padding:12px}
+.vs b{display:block;font-size:22px}
+footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted)}
+@media (min-width:560px){h1{font-size:42px}.chips{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">БИЗНЕС<small>ПА / НОВОМУ</small></div>
+    <span class="pill">2 минуты · без регистрации</span>
+  </header>
+
+  <!-- 0: intro -->
+  <section class="step on" id="s0">
+    <h1 class="serif">Сколько прибыли ваш бизнес <em>теряет</em> каждый месяц?</h1>
+    <p class="lead">Восемь коротких вопросов. В конце вы увидите сумму, четыре места, где утекают деньги, и что сделать с самой большой утечкой уже на этой неделе.</p>
+    <div class="card compare" id="friendCard">
+      <div class="muted tiny">Вам переслали результат</div>
+      <h2 class="serif" id="friendTitle"></h2>
+      <div class="muted" id="friendText"></div>
+    </div>
+    <button class="btn" onclick="go(1)">Посчитать мои утечки</button>
+    <p class="tiny muted" style="margin-top:14px">Ничего не отправляется на сервер: расчёт идёт прямо в браузере.</p>
+  </section>
+
+  <div class="progress" id="prog" style="display:none"><i></i></div>
+
+  <!-- 1: niche -->
+  <section class="step" id="s1">
+    <p class="q serif">Чем вы занимаетесь?</p>
+    <p class="hint">Подставим ориентиры по вашей нише. Все цифры потом можно поправить.</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <!-- 2: new clients -->
+  <section class="step" id="s2">
+    <p class="q serif">Сколько новых клиентов приходит за месяц?</p>
+    <p class="hint">Тех, кто купил впервые. Примерно, на глаз.</p>
+    <div class="num"><input id="newC" type="number" inputmode="numeric" min="1"><span>чел.</span></div>
+    <div class="presets" data-for="newC"></div>
+    <button class="btn" onclick="next()">Дальше</button>
+  </section>
+
+  <!-- 3: check -->
+  <section class="step" id="s3">
+    <p class="q serif">Средний чек?</p>
+    <p class="hint">Сколько в среднем оставляет клиент за одну покупку.</p>
+    <div class="num"><input id="check" type="number" inputmode="numeric" min="1"><span>₽</span></div>
+    <div class="presets" data-for="check"></div>
+    <button class="btn" onclick="next()">Дальше</button>
+  </section>
+
+  <!-- 4: margin -->
+  <section class="step" id="s4">
+    <p class="q serif">Какая доля чека остаётся вам?</p>
+    <p class="hint">Маржа после себестоимости и прямых расходов. Не знаете точно, оставьте ориентир.</p>
+    <div class="rangeval"><span id="marginV"></span>%</div>
+    <input id="margin" type="range" min="5" max="90" step="5">
+    <div style="height:18px"></div>
+    <button class="btn" onclick="next()">Дальше</button>
+  </section>
+
+  <!-- 5: repeat -->
+  <section class="step" id="s5">
+    <p class="q serif">Сколько новых клиентов приходят ещё раз?</p>
+    <p class="hint">Из десяти новых клиентов, сколько вернутся в течение полугода.</p>
+    <div class="rangeval"><span id="repV"></span> из 10</div>
+    <input id="rep" type="range" min="0" max="10" step="1">
+    <div style="height:18px"></div>
+    <button class="btn" onclick="next()">Дальше</button>
+  </section>
+
+  <!-- 6: leads -->
+  <section class="step" id="s6">
+    <p class="q serif">Сколько обращений не превращаются в покупку?</p>
+    <p class="hint">Звонки, сообщения, заявки, вопросы в директ. Из десяти обращений сколько так и не купили.</p>
+    <div class="rangeval"><span id="lostV"></span> из 10</div>
+    <input id="lost" type="range" min="0" max="10" step="1">
+    <div style="height:18px"></div>
+    <button class="btn" onclick="next()">Дальше</button>
+  </section>
+
+  <!-- 7: checklist -->
+  <section class="step" id="s7">
+    <p class="q serif">Что у вас уже работает?</p>
+    <p class="hint">Отметьте то, что делаете регулярно, а не «когда-то пробовали».</p>
+    <div class="yn" id="yn"></div>
+    <button class="btn" onclick="calc()">Показать мои утечки</button>
+  </section>
+
+  <!-- 8: result -->
+  <section class="step" id="s8">
+    <div class="card">
+      <div class="muted">По вашим цифрам бизнес недополучает примерно</div>
+      <div class="big" id="total">0 ₽</div>
+      <div>прибыли в месяц. Это <span class="year" id="totalY"></span> за год.</div>
+      <div class="tiny muted" style="margin-top:8px" id="totalNote"></div>
+    </div>
+
+    <h2 class="serif" style="margin:22px 0 10px">Куда утекают деньги</h2>
+    <p class="hint" style="margin-bottom:12px">Нажмите на утечку, чтобы увидеть, что с ней делать.</p>
+    <div id="leaks"></div>
+
+    <div class="card week">
+      <h2 class="serif">План на эту неделю</h2>
+      <p class="hint" style="margin-bottom:8px">Три шага по самой большой утечке. Отмечайте сделанное, отметки сохранятся в этом браузере.</p>
+      <div id="week"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="serif">Перешлите знакомому предпринимателю</h2>
+      <p class="hint">Он пройдёт те же 8 вопросов и увидит ваш результат рядом со своим. Ваши цифры в ссылку не попадают, только итоговая сумма и ниша.</p>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn small" onclick="share()">Переслать</button>
+        <button class="btn small ghost" onclick="tg()">В Telegram</button>
+        <button class="btn small ghost" onclick="copyLink()">Скопировать ссылку</button>
+      </div>
+    </div>
+
+    <div class="card compare" id="vsCard">
+      <h2 class="serif">Вы и ваш знакомый</h2>
+      <div class="vs">
+        <div><span class="tiny muted">Вы</span><b id="vsMe"></b><span class="tiny muted">в месяц</span></div>
+        <div><span class="tiny muted" id="vsFriendLabel">Знакомый</span><b id="vsFriend"></b><span class="tiny muted">в месяц</span></div>
+      </div>
+      <p class="tiny muted" style="margin:10px 0 0" id="vsText"></p>
+    </div>
+
+    <details class="card">
+      <summary>Как мы считали и как поправить ориентиры</summary>
+      <div class="tiny muted" style="margin-top:10px" id="howto"></div>
+      <div class="edit" id="editBench"></div>
+      <button class="btn small ghost" style="margin-top:12px" onclick="recalc()">Пересчитать</button>
+    </details>
+
+    <div class="card">
+      <h2 class="serif">Хотите закрыть утечки быстрее?</h2>
+      <p class="hint">На бесплатной диагностике «Бизнес пА-новому» разберут ваш бизнес и подскажут, какой инструмент даст результат первым.</p>
+      <a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://instrumenty.svpanov.ru/" target="_blank" rel="noopener">Записаться на диагностику</a>
+    </div>
+
+    <button class="btn ghost" onclick="restart()">Пройти заново</button>
+  </section>
+
+  <footer>Расчёт ориентировочный и строится на ваших ответах и средних значениях по нише.<br>Тестовое задание для «Бизнес пА-новому» · <a href="https://github.com/" id="srcLink" target="_blank" rel="noopener">исходный код</a></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- Ниши и ориентиры ----------
+// rb: сколько из 10 новых клиентов возвращаются в хорошем бизнесе ниши
+// visits: сколько ещё покупок за год делает вернувшийся клиент
+// lb: сколько из 10 обращений теряет хороший бизнес ниши
+// leadsPerNew: обращений на одного нового клиента (грубо)
+const NICHES = {
+  beauty:  {name:"Салон красоты",   emoji:"💇‍♀️", newC:60,  check:2500, margin:45, rb:6, visits:6,  lb:3, leadsPerNew:1.6},
+  cafe:    {name:"Кафе, кофейня",    emoji:"☕",   newC:600, check:450,  margin:35, rb:4, visits:12, lb:2, leadsPerNew:1.1},
+  fitness: {name:"Фитнес, студия",   emoji:"🏋️",  newC:40,  check:4000, margin:50, rb:5, visits:5,  lb:4, leadsPerNew:2.0},
+  clinic:  {name:"Клиника, стоматология", emoji:"🦷", newC:80, check:6000, margin:40, rb:5, visits:2, lb:3, leadsPerNew:1.5},
+  shop:    {name:"Интернет-магазин", emoji:"🛍️",  newC:300, check:3000, margin:30, rb:3, visits:2,  lb:5, leadsPerNew:1.3},
+  retail:  {name:"Магазин офлайн",   emoji:"🏪",   newC:400, check:1500, margin:30, rb:4, visits:4,  lb:3, leadsPerNew:1.2},
+  service: {name:"Услуги, ремонт",   emoji:"🛠️",  newC:30,  check:15000,margin:35, rb:3, visits:1,  lb:5, leadsPerNew:2.2},
+  edu:     {name:"Курсы, обучение",  emoji:"🎓",   newC:50,  check:12000,margin:55, rb:3, visits:1,  lb:6, leadsPerNew:2.5},
+};
+
+// Привычки: при отсутствии каждой привычки утечка растёт (коэффициенты влияния)
+const HABITS = [
+  {id:"remind",  text:"Напоминаем клиентам о себе: сообщение, когда пора прийти снова", leak:"ret", w:.35},
+  {id:"welcome", text:"Новый клиент получает что-то после первой покупки: подарок, бонус, следующий шаг", leak:"ret", w:.25},
+  {id:"upsell",  text:"Предлагаем дополнение к покупке или готовые наборы", leak:"chk", w:.6},
+  {id:"tiers",   text:"Есть варианты «базовый / оптимальный / максимум»", leak:"chk", w:.4},
+  {id:"fast",    text:"Отвечаем на обращения быстрее, чем за 15 минут", leak:"lead", w:.5},
+  {id:"follow",  text:"Возвращаемся к тем, кто спросил и не купил", leak:"lead", w:.5},
+  {id:"refer",   text:"Просим довольных клиентов порекомендовать и даём за это бонус", leak:"ref", w:.6},
+  {id:"reviews", text:"Собираем и отвечаем на отзывы, в том числе плохие", leak:"ref", w:.4},
+];
+
+const LEAKS = {
+  ret: {
+    title:"Клиенты не возвращаются",
+    why:(d)=>`Возвращаются ${d.rep} из 10 новых клиентов, у сильных игроков ниши около ${d.b.rb}.`,
+    steps:[
+      "Выгрузите контакты клиентов за последние 3 месяца и отметьте, кто не приходил больше обычного интервала.",
+      "Напишите им короткое личное сообщение с поводом вернуться: новинка, свободное окно, небольшой подарок на следующий визит.",
+      "Настройте одно напоминание после покупки: через тот срок, когда клиенту обычно снова нужна ваша услуга.",
+    ],
+    tool:"Comeback Service · Welcome Pack",
+  },
+  chk: {
+    title:"Средний чек ниже, чем мог бы быть",
+    why:(d)=>d.missChk>0 ? `Нет ${d.missChkText}. Обычно это даёт +10–20% к чеку.` : "Допродажи уже работают, запас небольшой.",
+    steps:[
+      "Посмотрите, что клиенты чаще всего покупают вместе, и соберите из этого 2–3 готовых набора.",
+      "Добавьте рядом с основной позицией вариант «побольше» на 30–50% дороже с понятной выгодой.",
+      "Дайте сотрудникам одну фразу для предложения дополнения и посчитайте через неделю, сколько раз сработало.",
+    ],
+    tool:"Сильная продуктовая линейка · Больше ценности",
+  },
+  lead: {
+    title:"Обращения теряются по дороге",
+    why:(d)=>`Не покупают ${d.lost} из 10 обращений, у сильных игроков ниши около ${d.b.lb}.`,
+    steps:[
+      "Неделю записывайте каждое обращение: откуда пришло, через сколько ответили, чем закончилось.",
+      "Найдите самую частую причину отказа и подготовьте на неё готовый ответ.",
+      "Всем, кто спросил и пропал, напишите через сутки одно сообщение с конкретным предложением.",
+    ],
+    tool:"Радар-сервис · Анализ клиентского пути",
+  },
+  ref: {
+    title:"Сарафан молчит",
+    why:(d)=>d.missRef>0 ? "Довольные клиенты не получают повода и способа вас рекомендовать." : "Рекомендации уже работают, можно усилить партнёрствами.",
+    steps:[
+      "Выберите 10 самых довольных клиентов и попросите каждого лично порекомендовать вас одному знакомому.",
+      "Придумайте подарок, который получают оба: и тот, кто порекомендовал, и тот, кто пришёл.",
+      "Найдите 2 соседних бизнеса с вашими же клиентами и договоритесь рекомендовать друг друга.",
+    ],
+    tool:"Тот самый сарафан · Сервис рекомендаций",
+  },
+};
+
+// ---------- Состояние ----------
+const S = {niche:null, b:null, newC:0, check:0, margin:0, rep:0, lost:0, habits:{}};
+let step = 0;
+const TOTAL_STEPS = 7;
+const $ = (id)=>document.getElementById(id);
+const rub = (n)=> Math.round(n).toLocaleString("ru-RU") + " ₽";
+const short = (n)=> n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1).replace(".",",")+" млн ₽" : Math.round(n/1000)+" тыс. ₽";
+
+// ---------- Навигация ----------
+function go(n){
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("on"));
+  $("s"+n).classList.add("on");
+  step = n;
+  $("prog").style.display = (n>0 && n<8) ? "block" : "none";
+  $("prog").firstElementChild.style.width = (n/TOTAL_STEPS*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+  const inp = $("s"+n).querySelector("input[type=number]");
+  if(inp) setTimeout(()=>inp.focus({preventScroll:true}),250);
+}
+function next(){
+  if(step===2){ S.newC = +$("newC").value || 0; if(S.newC<=0) return toast("Введите число клиентов"); }
+  if(step===3){ S.check = +$("check").value || 0; if(S.check<=0) return toast("Введите средний чек"); }
+  go(step+1);
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Enter" && step>=2 && step<=6) next(); });
+
+// ---------- Шаг 1: ниши ----------
+$("chips").innerHTML = Object.entries(NICHES).map(([k,v])=>
+  `<button class="chip" data-k="${k}"><b>${v.emoji}</b>${v.name}</button>`).join("");
+$("chips").addEventListener("click",e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); c.classList.add("on");
+  pickNiche(c.dataset.k);
+  setTimeout(()=>go(2),180);
+});
+function pickNiche(k){
+  S.niche = k; S.b = {...NICHES[k]};
+  const b = S.b;
+  $("newC").value = b.newC; $("check").value = b.check;
+  setRange("margin", b.margin); setRange("rep", Math.max(0,b.rb-2)); setRange("lost", Math.min(10,b.lb+2));
+  presets("newC",[Math.round(b.newC/3),Math.round(b.newC/2),b.newC,b.newC*2], " чел.");
+  presets("check",[Math.round(b.check/2),b.check,b.check*2,b.check*4], " ₽");
+}
+function presets(id, arr, unit){
+  const el = document.querySelector(`.presets[data-for=${id}]`);
+  el.innerHTML = arr.map(v=>`<button data-v="${v}">${v.toLocaleString("ru-RU")}${unit}</button>`).join("");
+  el.onclick = e=>{ const b=e.target.closest("button"); if(b){ $(id).value=b.dataset.v; next(); } };
+}
+function setRange(id,v){ $(id).value=v; S[id]=v; $(id+"V").textContent=v; }
+["margin","rep","lost"].forEach(id=>$(id).addEventListener("input",e=>{ S[id]=+e.target.value; $(id+"V").textContent=e.target.value; }));
+
+// ---------- Шаг 7: привычки ----------
+$("yn").innerHTML = HABITS.map(h=>`<label data-id="${h.id}"><input type="checkbox"><span>${h.text}</span></label>`).join("");
+$("yn").addEventListener("change",e=>{
+  const l = e.target.closest("label"); S.habits[l.dataset.id] = e.target.checked; l.classList.toggle("on",e.target.checked);
+});
+
+// ---------- Расчёт ----------
+// Все суммы: потерянная ПРИБЫЛЬ в месяц = выручка × маржа.
+function compute(){
+  const b=S.b, m=S.margin/100, N=S.newC, C=S.check;
+  const miss = (leak)=> HABITS.filter(h=>h.leak===leak && !S.habits[h.id]).reduce((a,h)=>a+h.w,0);
+
+  // 1. Возврат: недобор вернувшихся × их покупки за год / 12
+  const gap = Math.max(0, b.rb - S.rep)/10;
+  const habitBoost = 1 + 0.5*miss("ret");            // нет напоминаний и welcome-шага: потенциал возврата выше (до +30%)
+  const retM = N * gap * b.visits * C * m / 12 * Math.min(habitBoost,1.3);
+
+  // 2. Чек: все покупки в месяц × недобор чека
+  const purchases = N * (1 + (S.rep/10) * b.visits / 12 * 6); // новые + повторные (грубо, за полгода жизни клиента)
+  const chkGapShare = 0.15 * miss("chk");            // до +15% к чеку, если нет ни допродаж, ни линейки
+  const chkM = purchases * C * chkGapShare * m;
+
+  // 3. Обращения: лишние потерянные обращения × чек × (1 + повторы)
+  const leads = N * b.leadsPerNew;
+  const leadGap = Math.max(0, S.lost - b.lb)/10;
+  const leadM = leads * leadGap * C * m * (1 + (S.rep/10)*b.visits/12) * (0.6 + 0.4*miss("lead"));
+
+  // 4. Сарафан: без рекомендаций теряется до 15% новых клиентов
+  const refM = N * 0.15 * miss("ref") * C * m * (1 + (S.rep/10)*b.visits/12);
+
+  const items = [
+    {k:"ret", v:retM}, {k:"chk", v:chkM}, {k:"lead", v:leadM}, {k:"ref", v:refM}
+  ].sort((a,b)=>b.v-a.v);
+  const missChkArr = HABITS.filter(h=>h.leak==="chk" && !S.habits[h.id]).map(h=>h.id==="upsell"?"допродаж":"вариантов по цене");
+  return {items, total: items.reduce((a,x)=>a+x.v,0), revenue: N*C*(1+(S.rep/10)*b.visits/12*6),
+          missChk:missChkArr.length, missChkText:missChkArr.join(" и "), missRef:miss("ref")};
+}
+
+function calc(){ render(); go(8); }
+function recalc(){
+  document.querySelectorAll("#editBench input").forEach(i=>S.b[i.dataset.k]=+i.value);
+  render(); toast("Пересчитали");
+}
+
+function render(){
+  const r = compute();
+  animateNum($("total"), r.total);
+  $("totalY").textContent = short(r.total*12);
+  const share = r.revenue>0 ? r.total/(r.revenue*S.margin/100)*100 : 0;
+  $("totalNote").textContent = `Это около ${Math.round(share)}% от прибыли, которую вы, по вашим цифрам, уже получаете.`;
+
+  const max = Math.max(...r.items.map(x=>x.v), 1);
+  const d = {rep:S.rep, lost:S.lost, b:S.b, missChk:r.missChk, missChkText:r.missChkText, missRef:r.missRef};
+  $("leaks").innerHTML = r.items.map((x,i)=>{
+    const L = LEAKS[x.k];
+    return `<div class="card leak ${i===0?"first open":""}" onclick="this.classList.toggle('open')">
+      ${i===0?'<span class="badge" style="margin:0 0 8px;display:inline-block">начать здесь</span>':""}
+      <div class="top"><div style="display:flex;align-items:center"><span class="rank">${i+1}</span><b>${L.title}</b></div>
+      <span class="sum">${x.v<500?"≈ 0":rub(x.v)}</span></div>
+      <div class="bar"><i data-w="${x.v/max*100}"></i></div>
+      <div class="why">${L.why(d)}</div>
+      <div class="more"><b>Что сделать</b><ol>${L.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+      <span class="tool">Инструмент «Бизнес пА-новому»: ${L.tool}</span></div></div>`;
+  }).join("");
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),60));
+
+  // План недели по главной утечке, с сохранением отметок
+  const topK = r.items[0].k, saved = JSON.parse(localStorage.getItem("leak_week_"+topK)||"{}");
+  $("week").innerHTML = `<div class="muted tiny" style="margin-bottom:8px">Утечка: ${LEAKS[topK].title.toLowerCase()}</div>` +
+    LEAKS[topK].steps.map((s,i)=>`<label class="check" style="margin-bottom:10px"><input type="checkbox" data-i="${i}" ${saved[i]?"checked":""}><span>${s}</span></label>`).join("");
+  $("week").onchange = e=>{ saved[e.target.dataset.i]=e.target.checked; localStorage.setItem("leak_week_"+topK, JSON.stringify(saved)); if(Object.values(saved).filter(Boolean).length===3) toast("Все три шага сделаны 🎉"); };
+
+  // Как считали + редактирование ориентиров
+  const b=S.b;
+  $("howto").innerHTML = `
+    <p><b>Клиенты не возвращаются.</b> Разница между вашей долей вернувшихся и ориентиром ниши × новые клиенты × сколько раз вернувшийся клиент покупает за год × чек × маржа, приведено к месяцу.</p>
+    <p><b>Средний чек.</b> Без допродаж и вариантов по цене бизнес обычно недобирает до 15% чека. Считаем от всех покупок в месяц × маржа.</p>
+    <p><b>Обращения.</b> Обращения сверх ориентира ниши, которые не стали покупкой × чек × маржа, с учётом будущих повторных покупок.</p>
+    <p><b>Сарафан.</b> Без рекомендаций и работы с отзывами бизнес недополучает до 15% новых клиентов.</p>
+    <p>Ориентиры для ниши «${b.name}» ниже. Это усреднённые допущения, а не данные исследования. Если знаете свои, поправьте и пересчитайте.</p>`;
+  $("editBench").innerHTML = [
+    ["rb","Возвращаются у сильных игроков, из 10"],["visits","Покупок за год у вернувшегося клиента"],
+    ["lb","Теряют обращений у сильных игроков, из 10"],["leadsPerNew","Обращений на одного нового клиента"]
+  ].map(([k,l])=>`<span>${l}</span><input type="number" step="0.1" data-k="${k}" value="${b[k]}">`).join("");
+
+  // Сравнение с тем, кто переслал
+  const f = readFriend();
+  if(f){
+    $("vsCard").classList.add("on");
+    $("vsMe").textContent = short(r.total); $("vsFriend").textContent = short(f.t);
+    $("vsFriendLabel").textContent = "Знакомый · " + (NICHES[f.n]?NICHES[f.n].name.toLowerCase():"бизнес");
+    $("vsText").textContent = r.total>f.t ? "Ваши утечки больше. Хорошая новость: значит, и рост от первых шагов будет заметнее."
+                                          : "Ваши утечки меньше. Перешлите результат обратно, пусть знакомый тоже начнёт с плана на неделю.";
+  }
+  S.lastTotal = r.total;
+}
+
+function animateNum(el, to){
+  const t0 = performance.now(), dur = 900;
+  const tick = (t)=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); el.textContent = rub(to*e); if(p<1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+// ---------- Пересылка ----------
+function link(){
+  const u = new URL(location.href.split("#")[0]);
+  u.hash = "f=" + btoa(JSON.stringify({t:Math.round(S.lastTotal), n:S.niche}));
+  return u.toString();
+}
+function readFriend(){
+  try{ const m = location.hash.match(/f=([^&]+)/); if(!m) return null; const f = JSON.parse(atob(m[1])); return (f && f.t>=0)?f:null; }catch(e){ return null; }
+}
+const shareText = ()=>`Посчитал, сколько прибыли теряет мой бизнес: ${short(S.lastTotal)} в месяц. Проверь свой, 2 минуты:`;
+function share(){
+  if(navigator.share) navigator.share({title:"Счётчик утечек прибыли", text:shareText(), url:link()}).catch(()=>{});
+  else copyLink();
+}
+function tg(){ window.open("https://t.me/share/url?url="+encodeURIComponent(link())+"&text="+encodeURIComponent(shareText()),"_blank"); }
+function copyLink(){
+  const t = shareText()+" "+link();
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast("Ссылка скопирована"),()=>prompt("Скопируйте ссылку:",t));
+}
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1800); }
+function restart(){ S.habits={}; document.querySelectorAll("#yn label").forEach(l=>{l.classList.remove("on"); l.querySelector("input").checked=false;}); document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); go(1); }
+
+// Пришли по ссылке знакомого
+(function(){
+  const f = readFriend(); if(!f) return;
+  $("friendCard").classList.add("on");
+  const nn = NICHES[f.n] ? NICHES[f.n].name.toLowerCase() : "бизнес";
+  $("friendTitle").textContent = "Знакомый теряет " + short(f.t) + " в месяц";
+  $("friendText").textContent = "Его ниша: " + nn + ". Пройдите те же вопросы и сравните результаты.";
+})();
+</script>
+</body>
+</html>
